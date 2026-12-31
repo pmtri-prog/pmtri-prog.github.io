@@ -8,7 +8,6 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
     tailwind.config = {
@@ -16,94 +15,74 @@
       theme: {
         extend: {
           "colors": {
-            "on-tertiary": "#ffffff",
-            "inverse-primary": "#c8c6c5",
-            "on-primary-fixed-variant": "#474746",
-            "on-tertiary-fixed": "#1f1b14",
-            "surface-container": "#f1ede7",
-            "on-tertiary-fixed-variant": "#4b463d",
-            "primary": "#000000",
-            "inverse-surface": "#31302d",
-            "on-background": "#1c1c18",
-            "secondary-fixed-dim": "#ffb4a5",
-            "tertiary-fixed": "#eae1d5",
-            "on-primary-fixed": "#1c1b1b",
-            "error-container": "#ffdad6",
-            "secondary-container": "#e02b0d",
-            "surface-tint": "#5f5e5e",
-            "on-surface": "#1c1c18",
-            "surface": "#fdf9f3",
-            "error": "#ba1a1a",
-            "on-secondary-container": "#fffbff",
-            "on-secondary": "#ffffff",
-            "tertiary-fixed-dim": "#cec5ba",
-            "tertiary": "#000000",
-            "inverse-on-surface": "#f4f0ea",
-            "outline": "#747878",
-            "surface-container-high": "#ebe8e2",
-            "on-error": "#ffffff",
-            "surface-container-low": "#f7f3ed",
-            "outline-variant": "#c4c7c7",
-            "on-tertiary-container": "#8a8379",
-            "surface-container-highest": "#e6e2dc",
-            "secondary-fixed": "#ffdad3",
-            "primary-container": "#1c1b1b",
-            "surface-dim": "#ddd9d4",
-            "primary-fixed-dim": "#c8c6c5",
-            "on-secondary-fixed-variant": "#8f1100",
-            "tertiary-container": "#1f1b14",
-            "on-primary": "#ffffff",
-            "background": "#fdf9f3",
-            "surface-bright": "#fdf9f3",
-            "primary-fixed": "#e5e2e1",
-            "on-surface-variant": "#444748",
-            "surface-variant": "#e6e2dc",
-            "on-error-container": "#93000a",
-            "on-primary-container": "#858383",
-            "on-secondary-fixed": "#3f0400",
-            "secondary": "#b61900",
-            "surface-container-lowest": "#ffffff"
+            /* Tri's Diary — Quiet Film Design System (Locked 23/12/2026) */
+            "surface": "#F6F3EC",
+            "background": "#F6F3EC",
+            "surface-bright": "#F6F3EC",
+            "surface-container-low": "#F4EFE6",
+            "surface-container": "#EAE5DC",
+            "surface-container-high": "#E3DDD2",
+            "surface-container-highest": "#DDD6C9",
+            "surface-container-lowest": "#FFFFFF",
+            "surface-variant": "#EAE5DC",
+            "surface-dim": "#DDD6C9",
+
+            "on-surface": "#1A1918",
+            "on-background": "#0E0D0C",
+            "on-surface-variant": "#656059",
+            "primary": "#0E0D0C",
+            "primary-container": "#141413",
+            "on-primary": "#F4EFE6",
+            "on-primary-container": "#A39C92",
+
+            "inverse-surface": "#141413",
+            "inverse-card": "#1B1A18",
+            "inverse-on-surface": "#F4EFE6",
+            "inverse-primary": "#B8B1A6",
+
+            /* Single Accent (<= 5%): Burnt Sienna */
+            "secondary": "#C85A2B",
+            "secondary-container": "#E2855A",
+            "secondary-fixed": "#F7E2D8",
+            "secondary-fixed-dim": "#E2855A",
+            "on-secondary": "#F4EFE6",
+            "on-secondary-container": "#0E0D0C",
+
+            /* Hairline Borders */
+            "outline": "#2E2C29",
+            "outline-variant": "#DBD5CA"
           },
           "borderRadius": {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          "spacing": {
-            "space-sm": "0.5rem",
-            "gutter": "1.5rem",
-            "space-xs": "0.25rem",
-            "space-md": "1rem",
-            "margin": "2rem",
-            "space-xl": "3rem",
-            "space-lg": "1.5rem"
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.625rem",
+            "full": "9999px"
           },
           "fontFamily": {
-            "headline-sm": ["Space Grotesk"],
-            "display-xl": ["Space Grotesk"],
-            "body-lg": ["Be Vietnam Pro"],
-            "label-md": ["JetBrains Mono"],
-            "headline-md": ["Space Grotesk"],
-            "headline-lg": ["Space Grotesk"],
-            "headline-lg-mobile": ["Space Grotesk"],
-            "label-sm": ["JetBrains Mono"],
-            "body-sm": ["Be Vietnam Pro"],
-            "display-xl-mobile": ["Space Grotesk"],
-            "body-md": ["Be Vietnam Pro"]
+            "headline-sm": ["Space Grotesk", "Be Vietnam Pro", "sans-serif"],
+            "display-xl": ["Space Grotesk", "Be Vietnam Pro", "sans-serif"],
+            "display-xl-mobile": ["Space Grotesk", "Be Vietnam Pro", "sans-serif"],
+            "headline-md": ["Space Grotesk", "Be Vietnam Pro", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "Be Vietnam Pro", "sans-serif"],
+            "headline-lg-mobile": ["Space Grotesk", "Be Vietnam Pro", "sans-serif"],
+            "body-lg": ["Be Vietnam Pro", "sans-serif"],
+            "body-md": ["Be Vietnam Pro", "sans-serif"],
+            "body-sm": ["Be Vietnam Pro", "sans-serif"],
+            "label-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["JetBrains Mono", "monospace"]
           },
           "fontSize": {
             "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
             "display-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-xl-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
             "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
             "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
             "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }],
             "body-sm": ["14px", { "lineHeight": "22px", "letterSpacing": "0.005em", "fontWeight": "400" }],
-            "display-xl-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
-            "body-md": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }]
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }]
           }
         }
       }
@@ -116,11 +95,29 @@
       line-height: 1;
       vertical-align: middle;
     }
+    .eyebrow-rule::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background-color: #C85A2B;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    .eyebrow-rule-dark::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background-color: #E2855A;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-on-background selection:text-surface">
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-on-background selection:text-inverse-on-surface">
 <!-- 1. TOP EDITORIAL NAVBAR -->
-<header class="sticky top-0 z-50 w-full bg-surface-container-low border-b border-outline-variant">
+<header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md border-b border-outline-variant">
 <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
 <a class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2.5 shrink-0 group" href="#">
 <span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight whitespace-nowrap">Tri's Diary</span>
@@ -128,6 +125,8 @@
 </a>
 <nav class="hidden lg:flex items-center gap-5 shrink-0">
 <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#bo-cong-cu">Bộ công cụ</a>
+<span class="text-outline-variant select-none">|</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#luong-lam-video">Luồng AI Video</a>
 <span class="text-outline-variant select-none">|</span>
 <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#cach-cai-dat">Cách cài đặt</a>
 <span class="text-outline-variant select-none">|</span>
@@ -155,18 +154,18 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 <!-- Left 8 columns -->
 <div class="lg:col-span-8 flex flex-col justify-between">
-<h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-headline-xl md:text-[52px] md:leading-[58px] text-on-surface mb-6">
+<h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-[52px] md:leading-[58px] text-on-surface mb-6">
             Làm việc ít ồn hơn, để còn thời gian sống thật.
           </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
             Mình là Trí (<strong class="font-semibold text-on-surface">Tri's Diary</strong>). Tự làm sản phẩm và chạy kinh doanh vài năm, mình nhận ra thứ đắt nhất không phải tiền hay công cụ — mà là sự tỉnh táo và quỹ thời gian mỗi ngày. Mình dùng AI để gỡ bớt những việc lặp lại nặng tay, rồi quay lại hành trình đó trên YouTube và TikTok như một cuốn nhật ký. Mấy thứ mình tự viết để dùng hằng ngày, mình để hết ở đây.
           </p>
 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-<a class="inline-flex items-center justify-center bg-on-background text-surface hover:bg-inverse-surface font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="#bo-cong-cu">
-              Xem 3 công cụ đang dùng →
+<a class="inline-flex items-center justify-center bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="#luong-lam-video">
+              Xem luồng AI làm video →
             </a>
-<a class="inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="#ha-tang-token">
-              Nguồn token Claude &amp; Gemini
+<a class="inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="#bo-cong-cu">
+              Xem 3 công cụ đang dùng
             </a>
 </div>
 </div>
@@ -191,7 +190,7 @@
 <span class="font-body-sm text-body-sm text-on-surface"><strong class="font-medium">Life:</strong> Giữ nhịp sống đủ chậm để còn chạy bộ buổi sáng, đọc sách, chăm góc làm việc và quay lại những chuyện thật trong ngày.</span>
 </div>
 <div class="flex items-start gap-2.5">
-<span class="w-2 h-2 mt-2 bg-outline shrink-0 rounded-full"></span>
+<span class="w-2 h-2 mt-2 bg-on-surface-variant shrink-0 rounded-full"></span>
 <span class="font-body-sm text-body-sm text-on-surface"><strong class="font-medium">AI:</strong> Không dùng để khoe. Chỉ dùng như cánh tay nối dài — làm việc của một đội nhỏ mà không đánh đổi sức khỏe hay sự tự do.</span>
 </div>
 </div>
@@ -211,7 +210,7 @@
 <!-- Section header -->
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
 <div>
-<p class="font-label-sm text-label-sm text-secondary mb-2">01 / ĐỒ NGHỀ TỰ VIẾT</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">01 / ĐỒ NGHỀ TỰ VIẾT</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
               3 thứ mình dùng và sửa mỗi ngày
             </h2>
@@ -255,10 +254,10 @@
 <div>
 <div class="bg-surface-container-low border border-outline-variant rounded px-3 py-2.5 mb-5">
 <p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
-                  Raw Clip → Claude Director → HyperFrames + Remotion → MP4
+                  Notes + Drive → Claude/Gemini → HyperFrames + Remotion → MP4
                 </p>
 </div>
-<a class="w-full inline-flex items-center justify-center bg-on-background text-surface hover:bg-inverse-surface font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/AI-video-edit" rel="noopener noreferrer" target="_blank">
+<a class="w-full inline-flex items-center justify-center bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/AI-video-edit" rel="noopener noreferrer" target="_blank">
                 Mở repo trên GitHub ↗
               </a>
 <p class="font-label-sm text-label-sm text-on-surface-variant text-center mt-3">
@@ -304,7 +303,7 @@
                   Email · Zalo · Facebook · LinkedIn
                 </p>
 </div>
-<a class="w-full inline-flex items-center justify-center bg-on-background text-surface hover:bg-inverse-surface font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/Sale-100X" rel="noopener noreferrer" target="_blank">
+<a class="w-full inline-flex items-center justify-center bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/Sale-100X" rel="noopener noreferrer" target="_blank">
                 Mở repo trên GitHub ↗
               </a>
 <p aria-hidden="true" class="font-label-sm text-label-sm text-transparent select-none text-center mt-3">.</p>
@@ -348,7 +347,7 @@
                   Share Link → Live Edit → Chốt Deck
                 </p>
 </div>
-<a class="w-full inline-flex items-center justify-center bg-on-background text-surface hover:bg-inverse-surface font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/deckpulse" rel="noopener noreferrer" target="_blank">
+<a class="w-full inline-flex items-center justify-center bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/deckpulse" rel="noopener noreferrer" target="_blank">
                 Mở repo trên GitHub ↗
               </a>
 <p aria-hidden="true" class="font-label-sm text-label-sm text-transparent select-none text-center mt-3">.</p>
@@ -357,11 +356,150 @@
 </div>
 </div>
 </section>
-<!-- 4. SECTION: BẮT ĐẦU TRONG 3 BƯỚC -->
+<!-- 4. SECTION: LUỒNG LÀM VIDEO BẰNG AI (NOTES → DRIVE → AI EDIT) -->
+<section class="bg-on-background text-inverse-on-surface border-t border-outline py-16 sm:py-24" id="luong-lam-video">
+<div class="max-w-7xl mx-auto px-4 sm:px-8">
+<!-- Section Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div class="max-w-2xl">
+<p class="eyebrow-rule-dark font-label-sm text-label-sm text-secondary-container mb-3">02 / LUỒNG LÀM VIDEO THẬT</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-inverse-on-surface mb-4">
+              Ghi chú → Google Drive → AI tự dựng video.
+            </h2>
+<p class="font-body-md text-body-md text-inverse-primary">
+              Mình không ngồi vắt óc nghĩ kịch bản hay ngồi cắt ghép hàng giờ. Công việc của mình chỉ là <strong class="font-medium text-inverse-on-surface">ghi lại cuộc sống thật &amp; đẩy lên Drive</strong> — phần biên tập nặng tay nhất để AI lo trọn luồng.
+            </p>
+</div>
+<div class="bg-inverse-surface border border-outline rounded-lg px-4 py-3 shrink-0 self-start lg:self-end">
+<p class="font-label-sm text-label-sm text-secondary-container mb-1">NHỊP CHẠY THỰC TẾ</p>
+<p class="font-label-md text-label-md text-inverse-on-surface">~1 giờ/ngày · 0 team · 0 editor</p>
+</div>
+</div>
+<!-- Pipeline Overview Strip -->
+<div class="bg-inverse-surface border border-outline rounded-lg px-4 sm:px-6 py-4 mb-10 overflow-x-auto">
+<div class="flex items-center gap-3 sm:gap-4 min-w-max font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-2 text-inverse-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              01. NOTES ĐIỆN THOẠI
+            </span>
+<span class="text-inverse-primary">→</span>
+<span class="inline-flex items-center gap-2 text-inverse-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              02. QUAY KHOẢNH KHẮC THẬT
+            </span>
+<span class="text-inverse-primary">→</span>
+<span class="inline-flex items-center gap-2 text-inverse-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              03. ĐẨY LÊN GOOGLE DRIVE
+            </span>
+<span class="text-inverse-primary">→</span>
+<span class="inline-flex items-center gap-2 text-inverse-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              04. AI KÉO VỀ, PHÂN TÍCH &amp; EDIT
+            </span>
+<span class="text-inverse-primary">→</span>
+<span class="inline-flex items-center gap-2 text-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              05. AI CHẤM ĐIỂM &amp; ĐĂNG
+            </span>
+</div>
+</div>
+<!-- 4 Core Workflow Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+<!-- Step 1: Notes -->
+<article class="bg-inverse-surface border border-outline rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-outline pb-3 mb-4">
+<span class="font-label-md text-label-md text-secondary-container">BƯỚC 01</span>
+<span class="material-symbols-outlined text-inverse-primary">edit_note</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface mb-2.5">Note nội dung ngay trên điện thoại</h3>
+<p class="font-body-sm text-body-sm text-inverse-primary mb-5">
+                Mỗi khi có chuyện xảy ra — chốt được đơn, thất bại, đốt token hay gặp khách — mình mở Notes ghi lại đúng 3 ý: <strong class="font-medium text-inverse-on-surface">chuyện gì · cảm xúc lúc đó · vì sao &amp; bài học</strong>.
+              </p>
+</div>
+<div class="border-t border-outline pt-3.5">
+<p class="font-label-sm text-label-sm text-inverse-primary">Chuyện thật · Không nghĩ idea khô</p>
+</div>
+</article>
+<!-- Step 2: Shoot -->
+<article class="bg-inverse-surface border border-outline rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-outline pb-3 mb-4">
+<span class="font-label-md text-label-md text-secondary-container">BƯỚC 02</span>
+<span class="material-symbols-outlined text-inverse-primary">videocam</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface mb-2.5">Quay khoảnh khắc thật</h3>
+<p class="font-body-sm text-body-sm text-inverse-primary mb-5">
+                Cắm iPhone lên tripod 250K + mic 200K quay ngay tại hiện trường: đi gặp khách hàng, lúc build sản phẩm, hay ngồi bàn làm việc. Giữ trọn cảm xúc chân thật ngay thời điểm đó.
+              </p>
+</div>
+<div class="border-t border-outline pt-3.5">
+<p class="font-label-sm text-label-sm text-inverse-primary">iPhone · Tripod 250K · Mic 200K</p>
+</div>
+</article>
+<!-- Step 3: Google Drive -->
+<article class="bg-inverse-surface border border-outline rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-outline pb-3 mb-4">
+<span class="font-label-md text-label-md text-secondary-container">BƯỚC 03</span>
+<span class="material-symbols-outlined text-inverse-primary">cloud_upload</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface mb-2.5">Đẩy toàn bộ lên Google Drive</h3>
+<p class="font-body-sm text-body-sm text-inverse-primary mb-5">
+                Quay xong là thả hết clip thô và ghi chú lên một thư mục Google Drive theo ngày. Không cần ngồi đổi tên file, không phải lọc thủ công từng góc quay.
+              </p>
+</div>
+<div class="border-t border-outline pt-3.5">
+<p class="font-label-sm text-label-sm text-inverse-primary">Kho raw theo ngày · 1 chỗ duy nhất</p>
+</div>
+</article>
+<!-- Step 4: AI Edit -->
+<article class="bg-inverse-card border border-secondary-container/40 rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-outline pb-3 mb-4">
+<span class="font-label-md text-label-md text-secondary-container">BƯỚC 04</span>
+<span class="material-symbols-outlined text-secondary-container">movie_edit</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface mb-2.5">AI kéo về, đọc hiểu &amp; edit thành phim</h3>
+<p class="font-body-sm text-body-sm text-inverse-primary mb-5">
+                AI tự lên Drive kéo clip xuống, soi từng cảnh + đối chiếu ghi chú để chọn shot đắt nhất. Tự lọc tiếng (-14 LUFS), cắt đoạn ậm ừ, lên phụ đề và render hoàn chỉnh bằng <strong class="font-medium text-inverse-on-surface">AI Video Edit</strong>.
+              </p>
+</div>
+<div class="border-t border-outline pt-3.5">
+<p class="font-label-sm text-label-sm text-secondary-container">Whisper · Claude/Gemini · FFmpeg</p>
+</div>
+</article>
+</div>
+<!-- Step 5: Pre-Air QA & Retention Loop -->
+<div class="bg-inverse-surface border border-outline rounded-lg p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div class="flex items-start gap-4">
+<span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-inverse-card border border-outline text-secondary-container shrink-0 mt-0.5">
+<span class="material-symbols-outlined">verified</span>
+</span>
+<div>
+<p class="font-label-sm text-label-sm text-secondary-container mb-1">BƯỚC 05 · AI CHẤM ĐIỂM TRƯỚC KHI ĐĂNG (PRE-AIR QA)</p>
+<p class="font-body-sm text-body-sm text-inverse-primary max-w-3xl">
+                Trước khi xuất bản, AI tự xem lại bản dựng để chấm điểm Hook 0–3s, nhịp giữ chân 4–20s, phụ đề và âm thanh — đạt chuẩn mới đăng, đồng thời gom số liệu giữ chân sau khi đăng để tối ưu tập tiếp theo.
+              </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<a class="inline-flex items-center justify-center bg-inverse-on-surface text-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="https://github.com/pmtri-prog/AI-video-edit" rel="noopener noreferrer" target="_blank">
+              Lấy bộ AI Video Edit ↗
+            </a>
+<a class="inline-flex items-center justify-center bg-transparent text-inverse-on-surface border border-outline hover:border-inverse-on-surface font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="#cach-cai-dat">
+              Xem cách cài ↓
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. SECTION: BẮT ĐẦU TRONG 3 BƯỚC -->
 <section class="bg-surface-container-low border-t border-outline-variant py-16 sm:py-24" id="cach-cai-dat">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <div class="mb-12">
-<p class="font-label-sm text-label-sm text-secondary mb-2">02 / CÁCH CÀI</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">03 / CÁCH CÀI</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
             Kéo về máy, thử trên một việc thật của bạn
           </h2>
@@ -402,16 +540,16 @@
 </div>
 </div>
 </section>
-<!-- 5. SECTION: HẠ TẦNG TOKEN CLAUDE & GEMINI (THE CONVERSION BLOCK) -->
+<!-- 6. SECTION: HẠ TẦNG TOKEN CLAUDE & GEMINI (THE CONVERSION BLOCK) -->
 <section class="border-t border-outline-variant py-16 sm:py-24" id="ha-tang-token">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
-<div class="bg-on-background text-surface border border-on-background rounded-lg p-6 sm:p-10 lg:p-12">
+<div class="bg-on-background text-inverse-on-surface border border-on-background rounded-lg p-6 sm:p-10 lg:p-12">
 <!-- Top mono tag -->
 <div class="inline-flex items-center gap-2 mb-4">
 <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="font-label-sm text-label-sm text-secondary-fixed-dim">03 / PHẦN LÕI ĐỂ CHẠY CÔNG CỤ</span>
+<span class="font-label-sm text-label-sm text-secondary-container">04 / PHẦN LÕI ĐỂ CHẠY CÔNG CỤ</span>
 </div>
-<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-surface max-w-3xl mb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-inverse-on-surface max-w-3xl mb-4">
             Nguồn token Claude &amp; Gemini mình đang dùng hằng ngày.
           </h2>
 <p class="font-body-md text-body-md text-inverse-primary max-w-3xl mb-10">
@@ -423,9 +561,9 @@
 <div class="bg-inverse-surface border border-outline rounded-lg p-6 sm:p-8 flex flex-col justify-between">
 <div>
 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-<h3 class="font-headline-sm text-headline-sm text-surface">Claude</h3>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Claude</h3>
 </div>
-<span class="inline-block font-label-sm text-label-sm bg-on-background text-secondary-fixed-dim border border-outline px-2.5 py-1 rounded mb-4">
+<span class="inline-block font-label-sm text-label-sm bg-on-background text-secondary-container border border-outline px-2.5 py-1 rounded mb-4">
                   AI Video Edit · Sale 100X
                 </span>
 <p class="font-body-sm text-body-sm text-inverse-primary mb-6">
@@ -433,7 +571,7 @@
                 </p>
 </div>
 <div>
-<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface text-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-5 py-3.5 rounded-lg transition-colors" href="https://t.me/MiuMiuAIShopBot?start=ref_B2N87TXB" rel="noopener noreferrer" target="_blank">
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-inverse-on-surface text-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-5 py-3.5 rounded-lg transition-colors" href="https://t.me/MiuMiuAIShopBot?start=ref_B2N87TXB" rel="noopener noreferrer" target="_blank">
                   Xem nguồn token Claude →
                 </a>
 </div>
@@ -442,9 +580,9 @@
 <div class="bg-inverse-surface border border-outline rounded-lg p-6 sm:p-8 flex flex-col justify-between">
 <div>
 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-<h3 class="font-headline-sm text-headline-sm text-surface">Gemini</h3>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Gemini</h3>
 </div>
-<span class="inline-block font-label-sm text-label-sm bg-on-background text-secondary-fixed-dim border border-outline px-2.5 py-1 rounded mb-4">
+<span class="inline-block font-label-sm text-label-sm bg-on-background text-secondary-container border border-outline px-2.5 py-1 rounded mb-4">
                   Hình ảnh · Phân tích Video
                 </span>
 <p class="font-body-sm text-body-sm text-inverse-primary mb-6">
@@ -452,7 +590,7 @@
                 </p>
 </div>
 <div>
-<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface text-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-5 py-3.5 rounded-lg transition-colors" href="https://t.me/MiuMiuAIShopBot?start=ref_B2N87TXB" rel="noopener noreferrer" target="_blank">
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-inverse-on-surface text-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-5 py-3.5 rounded-lg transition-colors" href="https://t.me/MiuMiuAIShopBot?start=ref_B2N87TXB" rel="noopener noreferrer" target="_blank">
                   Xem nguồn token Gemini →
                 </a>
 </div>
@@ -465,12 +603,12 @@
 </div>
 </div>
 </section>
-<!-- 6. SECTION: GÓC LÀM VIỆC ĐANG NGỒI -->
+<!-- 7. SECTION: GÓC LÀM VIỆC ĐANG NGỒI -->
 <section class="border-t border-outline-variant py-14 sm:py-20" id="goc-lam-viec">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-10">
 <div>
-<p class="font-label-sm text-label-sm text-secondary mb-2">04 / GÓC BÀN LÀM VIỆC</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">05 / GÓC BÀN LÀM VIỆC</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
               Hai món mình ngồi cùng mỗi ngày
             </h2>
@@ -492,7 +630,7 @@
                 Mình ngồi viết tool với dựng clip khá nhiều giờ mỗi ngày. Cái cần nhất ở một chiếc ghế không phải nhìn cho ngầu, mà là cuối ngày đứng dậy lưng không mỏi.
               </p>
 </div>
-<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-on-background hover:text-surface font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="https://epione.vn" rel="noopener noreferrer" target="_blank">
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-on-background hover:text-inverse-on-surface font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="https://epione.vn" rel="noopener noreferrer" target="_blank">
               Xem EasyChair 2.0 ↗
             </a>
 </article>
@@ -508,7 +646,7 @@
                 Ngồi lâu dễ trì trệ, nên lúc nào bí ý tưởng hoặc quay clip mình nâng bàn lên đứng. Khung chắc, đặt hết màn hình với đèn lên vẫn vững.
               </p>
 </div>
-<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-on-background hover:text-surface font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="https://epione.vn" rel="noopener noreferrer" target="_blank">
+<a class="w-full sm:w-auto inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-on-background hover:text-inverse-on-surface font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="https://epione.vn" rel="noopener noreferrer" target="_blank">
               Xem SmartDesk Pro 3.0 ↗
             </a>
 </article>
@@ -516,19 +654,19 @@
 </div>
 </section>
 </main>
-<!-- 7. SECTION: KẾT NỐI & ĐỒNG HÀNH -->
+<!-- 8. SECTION: KẾT NỐI & ĐỒNG HÀNH -->
 <footer class="border-t border-outline-variant bg-surface-container-low" id="ket-noi">
 <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-outline-variant">
 <div class="max-w-xl">
-<p class="font-label-sm text-label-sm text-secondary mb-2">05 / KẾT NỐI TRỰC TIẾP</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">06 / KẾT NỐI TRỰC TIẾP</p>
 <h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-2">Tri's Diary</h2>
 <p class="font-body-sm text-body-sm text-on-surface-variant">
             Cài tool bị vướng, hoặc đơn giản là muốn nói chuyện thêm về công việc và cuộc sống — cứ nhắn cho mình trên Facebook, rảnh mình sẽ trả lời.
           </p>
 </div>
 <div class="flex flex-wrap items-center gap-3">
-<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-on-background text-surface hover:bg-inverse-surface font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="https://www.facebook.com/tri.be.18" rel="noopener noreferrer" target="_blank">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="https://www.facebook.com/tri.be.18" rel="noopener noreferrer" target="_blank">
 <span class="material-symbols-outlined">chat</span>
 <span>Nhắn mình qua Facebook →</span>
 </a>
