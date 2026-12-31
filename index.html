@@ -113,9 +113,30 @@
       vertical-align: middle;
       margin-right: 10px;
     }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-on-background selection:text-inverse-on-surface">
+<!-- 0. TOP YOUTUBE 1K SUB CTA STRIP -->
+<div class="w-full bg-on-background text-inverse-on-surface border-b border-outline">
+<div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+<div class="flex items-center gap-2.5 text-center sm:text-left">
+<span class="w-2 h-2 rounded-full bg-secondary-container shrink-0 hidden sm:inline-block"></span>
+<p class="font-body-sm text-body-sm text-inverse-primary">
+<strong class="font-medium text-inverse-on-surface">Mục tiêu 1.000 Subscribers YouTube</strong> — Nếu bộ công cụ AI &amp; nhật ký này hữu ích, bấm Subscribe ủng hộ Trí nhé.
+        </p>
+</div>
+<a class="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-background font-label-md text-label-md px-4 py-1.5 rounded-lg transition-colors shrink-0" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined" style="font-size: 16px;">play_arrow</span>
+<span>Subscribe YouTube · 1K Goal</span>
+</a>
+</div>
+</div>
 <!-- 1. TOP EDITORIAL NAVBAR -->
 <header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md border-b border-outline-variant">
 <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
@@ -123,7 +144,9 @@
 <span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight whitespace-nowrap">Tri's Diary</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Life, Build &amp; AI</span>
 </a>
-<nav class="hidden lg:flex items-center gap-5 shrink-0">
+<nav class="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#youtube-moi-nhat">YouTube</a>
+<span class="text-outline-variant select-none">|</span>
 <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#bo-cong-cu">Bộ công cụ</a>
 <span class="text-outline-variant select-none">|</span>
 <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#luong-lam-video">Luồng AI Video</a>
@@ -136,10 +159,10 @@
 <span class="text-outline-variant select-none">|</span>
 <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" href="#ket-noi">Kết nối</a>
 </nav>
-<div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 shrink-0">
-<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
-<span class="font-label-sm text-label-sm text-on-surface whitespace-nowrap">YouTube · TikTok Diary</span>
-</div>
+<a class="inline-flex items-center gap-2 bg-on-background text-inverse-on-surface hover:bg-inverse-card border border-on-background rounded-lg px-3.5 py-1.5 transition-colors shrink-0" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">
+<span class="w-2 h-2 rounded-full bg-secondary-container shrink-0"></span>
+<span class="font-label-sm text-label-sm whitespace-nowrap">Subscribe YouTube ↗</span>
+</a>
 </div>
 </header>
 <main>
@@ -160,12 +183,16 @@
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">
             Mình là Trí (<strong class="font-semibold text-on-surface">Tri's Diary</strong>). Tự làm sản phẩm và chạy kinh doanh vài năm, mình nhận ra thứ đắt nhất không phải tiền hay công cụ — mà là sự tỉnh táo và quỹ thời gian mỗi ngày. Mình dùng AI để gỡ bớt những việc lặp lại nặng tay, rồi quay lại hành trình đó trên YouTube và TikTok như một cuốn nhật ký. Mấy thứ mình tự viết để dùng hằng ngày, mình để hết ở đây.
           </p>
-<div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+<div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
+<a class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-on-background text-on-secondary font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined" style="font-size: 18px;">play_circle</span>
+<span>Subscribe YouTube (Mục tiêu 1K) ↗</span>
+</a>
 <a class="inline-flex items-center justify-center bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="#luong-lam-video">
               Xem luồng AI làm video →
             </a>
-<a class="inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="#bo-cong-cu">
-              Xem 3 công cụ đang dùng
+<a class="inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-on-background hover:bg-surface-container font-body-sm text-body-sm font-medium px-5 py-3.5 rounded-lg transition-colors" href="#bo-cong-cu">
+              3 công cụ miễn phí
             </a>
 </div>
 </div>
@@ -175,7 +202,7 @@
 <span class="font-label-sm text-label-sm text-on-surface-variant">TRI'S DIARY · NOTE</span>
 <span class="w-2 h-2 rounded-full bg-secondary"></span>
 </div>
-<div class="mb-6">
+<div class="mb-5">
 <p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Ba thứ mình giữ cho cân</p>
 <p class="font-headline-md text-headline-md text-on-surface">Build + Life + AI.</p>
 </div>
@@ -194,9 +221,19 @@
 <span class="font-body-sm text-body-sm text-on-surface"><strong class="font-medium">AI:</strong> Không dùng để khoe. Chỉ dùng như cánh tay nối dài — làm việc của một đội nhỏ mà không đánh đổi sức khỏe hay sự tự do.</span>
 </div>
 </div>
-<!-- Formula box -->
-<div class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 mb-4">
-<code class="font-label-sm text-label-sm text-on-surface block text-center whitespace-nowrap">Build · Life · AI</code>
+<!-- YouTube 1K Sub Goal Mini Block -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 mb-4">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-secondary">YOUTUBE · MỤC TIÊU 1K SUB</span>
+<span class="font-label-sm text-label-sm text-on-surface">~880 / 1.000</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden mb-3">
+<div class="h-full bg-secondary rounded-full" style="width: 88%;"></div>
+</div>
+<a class="inline-flex items-center justify-between w-full font-body-sm text-body-sm font-medium text-on-surface hover:text-secondary transition-colors" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">
+<span>Giúp mình thêm 1 Subscribe nhé</span>
+<span>↗</span>
+</a>
 </div>
 <p class="font-body-sm text-body-sm text-on-surface-variant border-t border-outline-variant pt-4">
             Mọi thứ trên trang này đều là đồ mình đang dùng thật. Không hợp thì bỏ qua, hợp thì cứ kéo về dùng.
@@ -204,13 +241,52 @@
 </aside>
 </div>
 </section>
-<!-- 3. SECTION: BỘ CÔNG CỤ ĐANG CHẠY THẬT -->
+<!-- 3. SECTION: VIDEO MỚI NHẤT TRÊN YOUTUBE -->
+<section class="bg-surface-container-low border-t border-outline-variant py-16 sm:py-24" id="youtube-moi-nhat">
+<div class="max-w-7xl mx-auto px-4 sm:px-8">
+<!-- Section Header + Filter Tabs -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+<div>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">01 / MỚI NHẤT TRÊN YOUTUBE</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+              Nhật ký mới đăng trên kênh Phạm Minh Trí
+            </h2>
+</div>
+<div class="flex flex-wrap items-center gap-2" id="yt-filters" role="tablist">
+<button class="yt-filter-btn bg-on-background text-inverse-on-surface border border-on-background font-label-md text-label-md px-3.5 py-2 rounded-lg transition-colors" data-filter="all" type="button">Tất cả</button>
+<button class="yt-filter-btn bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-on-background hover:text-on-surface font-label-md text-label-md px-3.5 py-2 rounded-lg transition-colors" data-filter="video" type="button">Video dài</button>
+<button class="yt-filter-btn bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-on-background hover:text-on-surface font-label-md text-label-md px-3.5 py-2 rounded-lg transition-colors" data-filter="short" type="button">Shorts</button>
+</div>
+</div>
+<!-- Videos Grid (populated automatically from youtube-latest.json with instant fallback) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" id="yt-grid"></div>
+<!-- Bottom YouTube Subscribe CTA Banner -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-secondary mb-1">ĐỒNG HÀNH CÙNG TRI'S DIARY</p>
+<p class="font-body-sm text-body-sm text-on-surface">
+              Kênh đang trên đường chạm mốc <strong class="font-semibold">1.000 Subscribers</strong>. Bấm Subscribe để nhận video mới mỗi tuần về Build, AI và cuộc sống thật.
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<a class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-on-background text-on-secondary font-body-sm text-body-sm font-medium px-5 py-3 rounded-lg transition-colors" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined" style="font-size: 17px;">notifications_active</span>
+<span>Subscribe kênh ngay ↗</span>
+</a>
+<a class="inline-flex items-center justify-center bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-on-background font-body-sm text-body-sm font-medium px-4 py-3 rounded-lg transition-colors" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA" rel="noopener noreferrer" target="_blank">
+              Xem tất cả video ↗
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. SECTION: BỘ CÔNG CỤ ĐANG CHẠY THẬT -->
 <section class="border-t border-outline-variant py-16 sm:py-24" id="bo-cong-cu">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <!-- Section header -->
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
 <div>
-<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">01 / ĐỒ NGHỀ TỰ VIẾT</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">02 / ĐỒ NGHỀ TỰ VIẾT</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
               3 thứ mình dùng và sửa mỗi ngày
             </h2>
@@ -356,13 +432,13 @@
 </div>
 </div>
 </section>
-<!-- 4. SECTION: LUỒNG LÀM VIDEO BẰNG AI (NOTES → DRIVE → AI EDIT) -->
+<!-- 5. SECTION: LUỒNG LÀM VIDEO BẰNG AI (NOTES → DRIVE → AI EDIT) -->
 <section class="bg-on-background text-inverse-on-surface border-t border-outline py-16 sm:py-24" id="luong-lam-video">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <!-- Section Header -->
 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
 <div class="max-w-2xl">
-<p class="eyebrow-rule-dark font-label-sm text-label-sm text-secondary-container mb-3">02 / LUỒNG LÀM VIDEO THẬT</p>
+<p class="eyebrow-rule-dark font-label-sm text-label-sm text-secondary-container mb-3">03 / LUỒNG LÀM VIDEO THẬT</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-inverse-on-surface mb-4">
               Ghi chú → Google Drive → AI tự dựng video.
             </h2>
@@ -495,11 +571,11 @@
 </div>
 </div>
 </section>
-<!-- 5. SECTION: BẮT ĐẦU TRONG 3 BƯỚC -->
+<!-- 6. SECTION: BẮT ĐẦU TRONG 3 BƯỚC -->
 <section class="bg-surface-container-low border-t border-outline-variant py-16 sm:py-24" id="cach-cai-dat">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <div class="mb-12">
-<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">03 / CÁCH CÀI</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">04 / CÁCH CÀI</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
             Kéo về máy, thử trên một việc thật của bạn
           </h2>
@@ -540,14 +616,14 @@
 </div>
 </div>
 </section>
-<!-- 6. SECTION: HẠ TẦNG TOKEN CLAUDE & GEMINI (THE CONVERSION BLOCK) -->
+<!-- 7. SECTION: HẠ TẦNG TOKEN CLAUDE & GEMINI (THE CONVERSION BLOCK) -->
 <section class="border-t border-outline-variant py-16 sm:py-24" id="ha-tang-token">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <div class="bg-on-background text-inverse-on-surface border border-on-background rounded-lg p-6 sm:p-10 lg:p-12">
 <!-- Top mono tag -->
 <div class="inline-flex items-center gap-2 mb-4">
 <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="font-label-sm text-label-sm text-secondary-container">04 / PHẦN LÕI ĐỂ CHẠY CÔNG CỤ</span>
+<span class="font-label-sm text-label-sm text-secondary-container">05 / PHẦN LÕI ĐỂ CHẠY CÔNG CỤ</span>
 </div>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-inverse-on-surface max-w-3xl mb-4">
             Nguồn token Claude &amp; Gemini mình đang dùng hằng ngày.
@@ -603,12 +679,12 @@
 </div>
 </div>
 </section>
-<!-- 7. SECTION: GÓC LÀM VIỆC ĐANG NGỒI -->
+<!-- 8. SECTION: GÓC LÀM VIỆC ĐANG NGỒI -->
 <section class="border-t border-outline-variant py-14 sm:py-20" id="goc-lam-viec">
 <div class="max-w-7xl mx-auto px-4 sm:px-8">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-10">
 <div>
-<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">05 / GÓC BÀN LÀM VIỆC</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">06 / GÓC BÀN LÀM VIỆC</p>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
               Hai món mình ngồi cùng mỗi ngày
             </h2>
@@ -654,18 +730,22 @@
 </div>
 </section>
 </main>
-<!-- 8. SECTION: KẾT NỐI & ĐỒNG HÀNH -->
+<!-- 9. SECTION: KẾT NỐI & ĐỒNG HÀNH -->
 <footer class="border-t border-outline-variant bg-surface-container-low" id="ket-noi">
 <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-10 border-b border-outline-variant">
 <div class="max-w-xl">
-<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">06 / KẾT NỐI TRỰC TIẾP</p>
+<p class="eyebrow-rule font-label-sm text-label-sm text-secondary mb-2">07 / KẾT NỐI TRỰC TIẾP</p>
 <h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-2">Tri's Diary</h2>
 <p class="font-body-sm text-body-sm text-on-surface-variant">
-            Cài tool bị vướng, hoặc đơn giản là muốn nói chuyện thêm về công việc và cuộc sống — cứ nhắn cho mình trên Facebook, rảnh mình sẽ trả lời.
+            Cài tool bị vướng, hoặc đơn giản là muốn nói chuyện thêm về công việc và cuộc sống — cứ nhắn cho mình trên Facebook hoặc Subscribe YouTube để đồng hành cùng mình.
           </p>
 </div>
 <div class="flex flex-wrap items-center gap-3">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-secondary hover:bg-on-background text-on-secondary font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined">play_circle</span>
+<span>Subscribe YouTube (1K Goal) ↗</span>
+</a>
 <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-on-background text-inverse-on-surface hover:bg-inverse-card font-body-sm text-body-sm font-medium px-6 py-3.5 rounded-lg transition-colors" href="https://www.facebook.com/tri.be.18" rel="noopener noreferrer" target="_blank">
 <span class="material-symbols-outlined">chat</span>
 <span>Nhắn mình qua Facebook →</span>
@@ -689,6 +769,147 @@
         }, 2000);
       });
     }
+
+    // Tự động hiển thị video mới nhất từ YouTube (đồng bộ qua ./youtube-latest.json mỗi 6h, có fallback tức thì)
+    (function () {
+      const FALLBACK_VIDEOS = [
+        {
+          id: '7Z90F7Mz2-M',
+          title: 'tôi đạt 500k view trong 30 ngày bằng AI như thế nào? ( tặng Full quy trình + Git AI)',
+          url: 'https://www.youtube.com/watch?v=7Z90F7Mz2-M',
+          published: '2026-12-31T01:41:06+00:00',
+          isShort: false,
+          thumbnail: 'https://i.ytimg.com/vi/7Z90F7Mz2-M/hqdefault.jpg'
+        },
+        {
+          id: 'nxlM6EfaUrA',
+          title: "Phải cơ cấu lại lương cho cả team — nhưng tuần này bọn mình ra sản phẩm mới Tri's Diary",
+          url: 'https://www.youtube.com/shorts/nxlM6EfaUrA',
+          published: '2026-12-28T06:22:31+00:00',
+          isShort: true,
+          thumbnail: 'https://i.ytimg.com/vi/nxlM6EfaUrA/hqdefault.jpg'
+        },
+        {
+          id: 'oxIgwQU6nS0',
+          title: 'Cắt tóc miễn phí để đi Mỹ',
+          url: 'https://www.youtube.com/shorts/oxIgwQU6nS0',
+          published: '2026-12-28T04:10:02+00:00',
+          isShort: true,
+          thumbnail: 'https://i.ytimg.com/vi/oxIgwQU6nS0/hqdefault.jpg'
+        },
+        {
+          id: 'xFwwzEDETVw',
+          title: 'kinh tế chậm lại, tôi chọn kinh doanh gì? (P3) | Cú bet 2027 của mình & 2 kỹ năng sống còn',
+          url: 'https://www.youtube.com/watch?v=xFwwzEDETVw',
+          published: '2026-12-27T04:30:00+00:00',
+          isShort: false,
+          thumbnail: 'https://i.ytimg.com/vi/xFwwzEDETVw/hqdefault.jpg'
+        },
+        {
+          id: 'XrjOhgkXyao',
+          title: 'kinh tế chậm lại, tôi chọn kinh doanh gì? (P2) | Nhật Bản 20 năm giảm phát & Hiệu ứng "thỏi son môi"',
+          url: 'https://www.youtube.com/watch?v=XrjOhgkXyao',
+          published: '2026-12-26T04:30:00+00:00',
+          isShort: false,
+          thumbnail: 'https://i.ytimg.com/vi/XrjOhgkXyao/hqdefault.jpg'
+        },
+        {
+          id: 'EA20oxV0LRs',
+          title: "Chúng tôi làm Photobooth cho Hảo Hảo trong 96 giờ | Tri's Diary",
+          url: 'https://www.youtube.com/watch?v=EA20oxV0LRs',
+          published: '2026-12-25T04:30:00+00:00',
+          isShort: false,
+          thumbnail: 'https://i.ytimg.com/vi/EA20oxV0LRs/hqdefault.jpg'
+        }
+      ];
+
+      let allVideos = FALLBACK_VIDEOS;
+      let activeFilter = 'all';
+
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        return dd + '/' + mm + '/' + yyyy;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderVideos() {
+        const grid = document.getElementById('yt-grid');
+        if (!grid) return;
+        const filtered = allVideos.filter((v) => {
+          if (activeFilter === 'video') return !v.isShort;
+          if (activeFilter === 'short') return v.isShort;
+          return true;
+        }).slice(0, 6);
+
+        grid.innerHTML = filtered.map((v) => {
+          const badgeText = v.isShort ? 'SHORTS' : 'VIDEO DÀI';
+          const badgeClass = v.isShort
+            ? 'bg-on-background/85 text-inverse-on-surface border border-outline'
+            : 'bg-secondary text-on-secondary';
+          const dateStr = formatDate(v.published);
+          return (
+            '<a class="group bg-surface-container-lowest border border-outline-variant hover:border-on-background rounded-lg overflow-hidden flex flex-col justify-between transition-colors" href="' + escapeHtml(v.url) + '" rel="noopener noreferrer" target="_blank">' +
+              '<div>' +
+                '<div class="relative aspect-video bg-on-background overflow-hidden">' +
+                  '<img alt="' + escapeHtml(v.title) + '" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" src="' + escapeHtml(v.thumbnail) + '"/>' +
+                  '<div class="absolute inset-0 bg-gradient-to-t from-on-background/60 via-transparent to-transparent"></div>' +
+                  '<span class="absolute top-3 left-3 font-label-sm text-label-sm px-2.5 py-1 rounded ' + badgeClass + '">' + badgeText + '</span>' +
+                  '<span class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-on-background/85 text-inverse-on-surface group-hover:bg-secondary transition-colors">' +
+                    '<span class="material-symbols-outlined" style="font-size: 20px;">play_arrow</span>' +
+                  '</span>' +
+                '</div>' +
+                '<div class="p-5">' +
+                  '<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">' + escapeHtml(dateStr) + '</p>' +
+                  '<h3 class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-secondary transition-colors line-clamp-2">' + escapeHtml(v.title) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<div class="px-5 pb-4 pt-1 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">' +
+                '<span>YouTube · Tri\'s Diary</span>' +
+                '<span class="group-hover:text-on-surface transition-colors">Xem ngay ↗</span>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.yt-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('.yt-filter-btn').forEach((b) => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? 'yt-filter-btn bg-on-background text-inverse-on-surface border border-on-background font-label-md text-label-md px-3.5 py-2 rounded-lg transition-colors'
+              : 'yt-filter-btn bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-on-background hover:text-on-surface font-label-md text-label-md px-3.5 py-2 rounded-lg transition-colors';
+          });
+          renderVideos();
+        });
+      });
+
+      renderVideos();
+
+      fetch('./youtube-latest.json?t=' + Math.floor(Date.now() / 3600000))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.videos) && data.videos.length > 0) {
+            allVideos = data.videos;
+            renderVideos();
+          }
+        })
+        .catch(() => {});
+    })();
+
     // Tự động giữ utm_* khi bấm link ra ngoài để đo kênh nào ra traffic/đơn
     (function () {
       const q = new URLSearchParams(location.search);
@@ -698,7 +919,7 @@
       document.querySelectorAll('a[href^="http"]').forEach((a) => {
         try {
           const u = new URL(a.href);
-          if (u.hostname === 't.me') return;
+          if (u.hostname === 't.me' || u.hostname.includes('youtube.com')) return;
           keep.forEach((v, k) => u.searchParams.set(k, v));
           a.href = u.toString();
         } catch (_) {}
