@@ -633,13 +633,13 @@
             </p>
 </div>
 </div>
-<!-- Copyable code snippet bar -->
+<!-- Copyable code snippet bar (locked until email unlocked) -->
 <div class="bg-surface-container border border-outline-variant rounded-lg px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<code class="font-label-md text-label-md text-on-surface break-all" id="clone-cmd">git clone https://github.com/pmtri-prog/AI-video-edit.git</code>
+<code class="font-label-md text-label-md text-on-surface-variant break-all select-none" data-real-cmd="git clone https://github.com/pmtri-prog/AI-video-edit.git" id="clone-cmd">git clone https://github.com/pmtri-prog/••••••••••••.git</code>
 <div class="flex flex-wrap items-center gap-2 shrink-0">
 <button class="inline-flex items-center justify-center gap-1.5 bg-surface-container-lowest border border-outline-variant hover:border-on-background text-on-surface font-label-sm text-label-sm px-4 py-3 sm:py-2 rounded transition-colors shrink-0 cursor-pointer" id="copy-btn" onclick="copyCommand()" type="button">
-<span class="material-symbols-outlined" style="font-size: 15px;">content_copy</span>
-<span id="copy-label">Copy</span>
+<span class="material-symbols-outlined" id="copy-icon" style="font-size: 15px;">lock</span>
+<span id="copy-label">Mở khóa để Copy</span>
 </button>
 <button class="inline-flex items-center justify-center gap-1.5 bg-on-background hover:bg-inverse-card text-inverse-on-surface font-label-sm text-label-sm px-4 py-3 sm:py-2 rounded transition-colors shrink-0 cursor-pointer" data-tool-trigger="ai-video-edit" data-trigger-source="setup-mobile-email" type="button">
 <span class="material-symbols-outlined" style="font-size: 15px;">mail</span>
@@ -1063,10 +1063,22 @@
 </div>
 <script>
     function copyCommand() {
-      const cmd = document.getElementById('clone-cmd').textContent;
+      const cmdEl = document.getElementById('clone-cmd');
       const label = document.getElementById('copy-label');
+      let unlocked = null;
+      try { unlocked = JSON.parse(localStorage.getItem('tris_diary_unlocked_v1') || 'null'); } catch (_) {}
+      if (!unlocked || !unlocked.email) {
+        if (typeof window.openTriToolModal === 'function') {
+          window.openTriToolModal('ai-video-edit', 'setup-clone-copy');
+        }
+        return;
+      }
+      const cmd = (cmdEl && cmdEl.getAttribute('data-real-cmd')) || cmdEl.textContent;
       navigator.clipboard.writeText(cmd).then(() => {
         label.textContent = 'Đã copy';
+        if (typeof window.trackEvent === 'function') {
+          window.trackEvent('tool_repo_click', { tool_name: 'ai-video-edit', action: 'copy_clone_section' });
+        }
         setTimeout(() => {
           label.textContent = 'Copy';
         }, 2000);
@@ -1506,12 +1518,26 @@
           el.textContent = 'Đã mở khóa · Lấy link & lệnh cài →';
         });
 
+        const cloneEl = document.getElementById('clone-cmd');
+        const copyLabel = document.getElementById('copy-label');
+        const copyIcon = document.getElementById('copy-icon');
+        if (cloneEl) {
+          const realCmd = cloneEl.getAttribute('data-real-cmd');
+          if (realCmd) cloneEl.textContent = realCmd;
+          cloneEl.classList.remove('text-on-surface-variant', 'select-none');
+          cloneEl.classList.add('text-on-surface');
+        }
+        if (copyLabel) copyLabel.textContent = 'Copy';
+        if (copyIcon) copyIcon.textContent = 'content_copy';
+
         if (nlForm && nlSuccess && nlSuccessEmail) {
           nlForm.classList.add('hidden');
           nlSuccess.classList.remove('hidden');
           nlSuccessEmail.textContent = existing.email;
         }
       }
+
+      window.openTriToolModal = openToolModal;
 
       // Bind triggers
       document.querySelectorAll('[data-tool-trigger]').forEach((el) => {
