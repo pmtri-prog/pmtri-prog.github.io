@@ -724,6 +724,16 @@
                 <input autocomplete="email" class="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-0" id="nl-email" name="email" placeholder="Email của bạn *" required="" type="email"/>
               </div>
             </div>
+            <div>
+              <p class="font-label-sm text-label-sm text-on-surface-variant mb-2">BẠN ĐANG LÀM VAI TRÒ GÌ? *</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-role-group="nl">
+                <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Founder / Chủ DN" type="button">Founder / Chủ DN</button>
+                <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Marketing / Brand" type="button">Marketing / Brand</button>
+                <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Cá nhân / Creator" type="button">Cá nhân / Creator</button>
+                <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Khác" type="button">Khác</button>
+              </div>
+              <input id="nl-role" name="role" type="hidden" value=""/>
+            </div>
             <p class="hidden font-body-sm text-body-sm text-primary" id="nl-error"></p>
             <button class="w-full sm:w-auto px-6 py-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-colors cursor-pointer" id="nl-submit" type="submit">
               Đăng ký nhận bản tin &amp; mở khóa 3 tool →
@@ -804,6 +814,16 @@
             <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="modal-email">EMAIL CỦA BẠN *</label>
             <input autocomplete="email" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-lg px-3.5 py-2.5 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60" id="modal-email" name="email" placeholder="ban@domain.com" required="" type="email"/>
           </div>
+          <div>
+            <p class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">BẠN ĐANG LÀM VAI TRÒ GÌ? *</p>
+            <div class="grid grid-cols-2 gap-2" data-role-group="modal">
+              <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Founder / Chủ DN" type="button">Founder / Chủ DN</button>
+              <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Marketing / Brand" type="button">Marketing / Brand</button>
+              <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Cá nhân / Creator" type="button">Cá nhân / Creator</button>
+              <button class="role-pill px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-role="Khác" type="button">Khác</button>
+            </div>
+            <input id="modal-role" name="role" type="hidden" value=""/>
+          </div>
           <p class="hidden font-body-sm text-body-sm text-primary" id="modal-error"></p>
           <button class="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-5 py-3.5 rounded-lg transition-colors cursor-pointer" id="modal-submit-btn" type="submit">
             <span>Mở khóa ngay &amp; gửi hướng dẫn →</span>
@@ -837,9 +857,24 @@
         <a class="w-full inline-flex items-center justify-center gap-2 bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-md text-label-md px-5 py-3.5 rounded-lg transition-colors mb-5" href="https://github.com/pmtri-prog/AI-video-edit" id="unlocked-github-link" rel="noopener noreferrer" target="_blank">
           <span id="unlocked-github-label">Mở repo AI Video Edit trên GitHub ↗</span>
         </a>
-        <div class="border-t border-outline-variant pt-4">
+        <div class="border-t border-outline-variant pt-4 mb-4">
           <p class="font-label-sm text-label-sm text-on-surface-variant mb-2.5">2 TOOL CÒN LẠI CŨNG ĐÃ MỞ KHÓA:</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="unlocked-other-tools"></div>
+        </div>
+        <!-- Hormozi Ascension Box (Post-Unlock B2B Invitation) -->
+        <div class="bg-surface-container-low border border-primary/30 rounded-lg p-4 space-y-2.5" id="unlocked-b2b-box">
+          <p class="font-label-sm text-label-sm text-primary" id="unlocked-b2b-eyebrow">P.S. DÀNH CHO FOUNDER &amp; BRAND</p>
+          <p class="font-body-sm text-body-sm text-on-surface" id="unlocked-b2b-copy">
+            Nếu team bạn đang cần <strong class="font-medium">setup văn phòng công thái học (Epione)</strong> hoặc chạy <strong class="font-medium">Sampling nhà máy / Photobooth sự kiện (TryOh!)</strong>, nhắn trực tiếp để Trí tư vấn nhanh 15 phút nhé.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm transition-colors" href="https://www.facebook.com/tri.be.18" id="unlocked-b2b-cta" rel="noopener noreferrer" target="_blank">
+              <span>Trao đổi 15 phút với Trí →</span>
+            </a>
+            <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant hover:border-on-surface text-on-surface font-label-sm text-label-sm transition-colors" href="https://sach.49-213-71-69.sslip.io/" rel="noopener noreferrer" target="_blank">
+              <span>Tủ sách -80% ↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1087,8 +1122,8 @@
         try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) { return null; }
       }
 
-      function saveUnlockedState(email, firstName) {
-        const state = { email, firstName: firstName || '', unlockedAt: new Date().toISOString() };
+      function saveUnlockedState(email, firstName, role) {
+        const state = { email, firstName: firstName || '', role: role || '', unlockedAt: new Date().toISOString() };
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
         syncUnlockedUI();
         return state;
@@ -1098,19 +1133,26 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
       }
 
+      function isB2BRole(role) {
+        return role === 'Founder / Chủ DN' || role === 'Marketing / Brand';
+      }
+
       function sendOwnerLeadAlert(payload) {
         if (!LEAD_CONFIG.notifyEmail) return;
         const toolObj = TOOLS_CATALOG[payload.tool];
         const toolLabel = toolObj ? toolObj.name : payload.tool;
+        const b2bPrefix = isB2BRole(payload.role) ? '[B2B HOT] ' : '';
         fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_CONFIG.notifyEmail), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: "[Tri's Diary] Lead mới: " + toolLabel + ' (' + payload.utm_source + ')',
+            _subject: b2bPrefix + "[Tri's Diary] Lead mới: " + toolLabel + ' · ' + (payload.role || 'Chưa chọn') + ' (' + payload.utm_source + ')',
             _template: 'table',
             _captcha: 'false',
             Email: payload.email,
             Ten: payload.first_name || '(Không nhập)',
+            Vai_tro: payload.role || '(Chưa chọn)',
+            Phan_loai: isB2BRole(payload.role) ? 'B2B Tiềm năng (Epione / TryOh!)' : 'Cá nhân / Audience',
             Tool: toolLabel,
             Vi_tri_dang_ky: payload.source,
             Kenh_UTM: payload.utm_source,
@@ -1120,13 +1162,15 @@
         }).catch(() => {});
       }
 
-      async function subscribeLead({ email, firstName, toolSlug, triggerSource }) {
+      async function subscribeLead({ email, firstName, role, toolSlug, triggerSource }) {
         const cleanEmail = String(email || '').trim().toLowerCase();
         const cleanName = String(firstName || '').trim();
+        const cleanRole = String(role || '').trim();
         const utm = getAttribution();
         const payload = {
           email: cleanEmail,
           first_name: cleanName,
+          role: cleanRole,
           tool: toolSlug || 'newsletter',
           source: triggerSource || 'website',
           utm_source: utm.utm_source || (utm.fbclid ? 'facebook' : 'direct'),
@@ -1139,6 +1183,7 @@
           const fd = new FormData();
           fd.append('email_address', payload.email);
           if (payload.first_name) fd.append('fields[first_name]', payload.first_name);
+          if (payload.role) fd.append('fields[role]', payload.role);
           fd.append('fields[requested_tool]', payload.tool);
           fd.append('fields[utm_source]', payload.utm_source);
           if (payload.utm_campaign) fd.append('fields[utm_campaign]', payload.utm_campaign);
@@ -1178,6 +1223,7 @@
       const modalLeadForm = document.getElementById('modal-lead-form');
       const modalNameInput = document.getElementById('modal-name');
       const modalEmailInput = document.getElementById('modal-email');
+      const modalRoleInput = document.getElementById('modal-role');
       const modalError = document.getElementById('modal-error');
       const modalSubmitBtn = document.getElementById('modal-submit-btn');
 
@@ -1187,21 +1233,56 @@
       const unlockedGithubLink = document.getElementById('unlocked-github-link');
       const unlockedGithubLabel = document.getElementById('unlocked-github-label');
       const unlockedOtherTools = document.getElementById('unlocked-other-tools');
+      const unlockedB2bEyebrow = document.getElementById('unlocked-b2b-eyebrow');
+      const unlockedB2bCta = document.getElementById('unlocked-b2b-cta');
       const modalCopyCloneBtn = document.getElementById('modal-copy-clone-btn');
       const modalCopyCloneLabel = document.getElementById('modal-copy-clone-label');
 
       const nlForm = document.getElementById('newsletter-inline-form');
       const nlName = document.getElementById('nl-name');
       const nlEmail = document.getElementById('nl-email');
+      const nlRoleInput = document.getElementById('nl-role');
       const nlError = document.getElementById('nl-error');
       const nlSubmit = document.getElementById('nl-submit');
       const nlSuccess = document.getElementById('nl-success');
       const nlSuccessEmail = document.getElementById('nl-success-email');
 
+      // Bind role selector pills (1-click qualification)
+      document.querySelectorAll('[data-role-group]').forEach((group) => {
+        const groupName = group.getAttribute('data-role-group');
+        const hiddenInput = groupName === 'modal' ? modalRoleInput : nlRoleInput;
+        group.querySelectorAll('.role-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const val = pill.getAttribute('data-role') || '';
+            if (hiddenInput) hiddenInput.value = val;
+            group.querySelectorAll('.role-pill').forEach((p) => {
+              const active = p === pill;
+              p.classList.toggle('bg-inverse-surface', active);
+              p.classList.toggle('text-inverse-on-surface', active);
+              p.classList.toggle('border-inverse-surface', active);
+              p.classList.toggle('text-on-surface-variant', !active);
+              p.classList.toggle('border-outline-variant', !active);
+              if (groupName === 'modal') p.classList.toggle('bg-surface-container-lowest', !active);
+              else p.classList.toggle('bg-surface-container-low', !active);
+            });
+          });
+        });
+      });
+
+      if (unlockedB2bCta) {
+        unlockedB2bCta.addEventListener('click', () => {
+          const st = getUnlockedState();
+          window.trackEvent('b2b_post_unlock_cta', {
+            user_role: (st && st.role) || 'unknown',
+            tool_name: activeToolSlug
+          });
+        });
+      }
+
       let activeToolSlug = 'ai-video-edit';
       let activeTriggerSource = 'tool-card';
 
-      function renderUnlockedModal(toolSlug, email) {
+      function renderUnlockedModal(toolSlug, email, role) {
         const tool = TOOLS_CATALOG[toolSlug] || TOOLS_CATALOG['ai-video-edit'];
         activeToolSlug = tool.slug;
         modalBadge.textContent = tool.badge;
@@ -1210,6 +1291,12 @@
         unlockedCloneCmd.textContent = tool.cloneCmd;
         unlockedGithubLink.href = tool.repo;
         unlockedGithubLabel.textContent = 'Mở repo ' + tool.name + ' trên GitHub ↗';
+
+        if (unlockedB2bEyebrow) {
+          unlockedB2bEyebrow.textContent = isB2BRole(role)
+            ? 'DÀNH RIÊNG CHO ' + role.toUpperCase()
+            : 'P.S. DÀNH CHO FOUNDER & BRAND';
+        }
 
         const others = Object.values(TOOLS_CATALOG).filter((t) => t.slug !== tool.slug);
         unlockedOtherTools.innerHTML = others.map((t) => (
@@ -1220,7 +1307,7 @@
         )).join('');
 
         unlockedOtherTools.querySelectorAll('[data-switch-tool]').forEach((btn) => {
-          btn.addEventListener('click', () => renderUnlockedModal(btn.getAttribute('data-switch-tool'), email));
+          btn.addEventListener('click', () => renderUnlockedModal(btn.getAttribute('data-switch-tool'), email, role));
         });
 
         modalStepForm.classList.add('hidden');
@@ -1243,7 +1330,7 @@
           already_unlocked: Boolean(existing && existing.email)
         });
         if (existing && existing.email) {
-          renderUnlockedModal(tool.slug, existing.email);
+          renderUnlockedModal(tool.slug, existing.email, existing.role);
         } else {
           modalStepUnlocked.classList.add('hidden');
           modalStepForm.classList.remove('hidden');
@@ -1319,10 +1406,16 @@
           e.preventDefault();
           const email = modalEmailInput.value.trim();
           const firstName = modalNameInput.value.trim();
+          const role = modalRoleInput ? modalRoleInput.value.trim() : '';
           if (!isValidEmail(email)) {
             modalError.textContent = 'Bạn vui lòng nhập đúng định dạng email (ví dụ: ten@gmail.com).';
             modalError.classList.remove('hidden');
             modalEmailInput.focus();
+            return;
+          }
+          if (!role) {
+            modalError.textContent = 'Bạn vui lòng chọn 1 vai trò phù hợp nhất với mình nhé.';
+            modalError.classList.remove('hidden');
             return;
           }
           modalError.classList.add('hidden');
@@ -1330,10 +1423,10 @@
           const origHtml = modalSubmitBtn.innerHTML;
           modalSubmitBtn.innerHTML = '<span>Đang mở khóa &amp; gửi hướng dẫn...</span>';
           try {
-            const lead = await subscribeLead({ email, firstName, toolSlug: activeToolSlug, triggerSource: activeTriggerSource });
-            window.trackEvent('generate_lead', { lead_type: 'tool_unlock', tool_name: activeToolSlug, trigger_source: activeTriggerSource, utm_source: lead.utm_source });
-            saveUnlockedState(email, firstName);
-            renderUnlockedModal(activeToolSlug, email);
+            const lead = await subscribeLead({ email, firstName, role, toolSlug: activeToolSlug, triggerSource: activeTriggerSource });
+            window.trackEvent('generate_lead', { lead_type: 'tool_unlock', tool_name: activeToolSlug, user_role: role, is_b2b: isB2BRole(role), trigger_source: activeTriggerSource, utm_source: lead.utm_source });
+            saveUnlockedState(email, firstName, role);
+            renderUnlockedModal(activeToolSlug, email, role);
           } catch (_) {
             modalError.textContent = 'Chưa gửi được đăng ký. Bạn thử lại sau vài giây nhé.';
             modalError.classList.remove('hidden');
@@ -1349,10 +1442,16 @@
           e.preventDefault();
           const email = nlEmail.value.trim();
           const firstName = nlName.value.trim();
+          const role = nlRoleInput ? nlRoleInput.value.trim() : '';
           if (!isValidEmail(email)) {
             nlError.textContent = 'Bạn vui lòng nhập đúng định dạng email (ví dụ: ten@gmail.com).';
             nlError.classList.remove('hidden');
             nlEmail.focus();
+            return;
+          }
+          if (!role) {
+            nlError.textContent = 'Bạn vui lòng chọn 1 vai trò phù hợp nhất với mình nhé.';
+            nlError.classList.remove('hidden');
             return;
           }
           nlError.classList.add('hidden');
@@ -1360,9 +1459,9 @@
           const origHtml = nlSubmit.innerHTML;
           nlSubmit.innerHTML = '<span>Đang đăng ký...</span>';
           try {
-            const lead = await subscribeLead({ email, firstName, toolSlug: 'newsletter-all-tools', triggerSource: 'newsletter-inline' });
-            window.trackEvent('generate_lead', { lead_type: 'newsletter', tool_name: 'newsletter-all-tools', trigger_source: 'newsletter-inline', utm_source: lead.utm_source });
-            saveUnlockedState(email, firstName);
+            const lead = await subscribeLead({ email, firstName, role, toolSlug: 'newsletter-all-tools', triggerSource: 'newsletter-inline' });
+            window.trackEvent('generate_lead', { lead_type: 'newsletter', tool_name: 'newsletter-all-tools', user_role: role, is_b2b: isB2BRole(role), trigger_source: 'newsletter-inline', utm_source: lead.utm_source });
+            saveUnlockedState(email, firstName, role);
           } catch (_) {
             nlError.textContent = 'Chưa gửi được đăng ký. Bạn thử lại sau vài giây nhé.';
             nlError.classList.remove('hidden');
