@@ -10,16 +10,78 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <!-- Google Analytics 4 (GA4) — Tri's Diary (pmtri-prog.github.io) -->
+  <!-- Google Analytics 4 (GA4) + First-Party Internal Tracker (leads.49-213-71-69.sslip.io) -->
   <script>
     window.TRIS_GA4_ID = 'G-GJCGGS19X5';
+    window.TRIS_TRACK_URL = 'https://leads.49-213-71-69.sslip.io/api/track';
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    window.trackEvent = function (eventName, params) {
-      if (window.TRIS_GA4_ID && window.TRIS_GA4_ID !== 'G-XXXXXXXXXX') {
-        gtag('event', eventName, params || {});
+
+    (function () {
+      function getOrMakeId(store, key) {
+        try {
+          let v = store.getItem(key);
+          if (!v) {
+            v = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+            store.setItem(key, v);
+          }
+          return v;
+        } catch (_) {
+          return 'anon-' + Math.random().toString(36).slice(2);
+        }
       }
-    };
+
+      const vid = getOrMakeId(localStorage, 'tris_vid_v1');
+      const sid = getOrMakeId(sessionStorage, 'tris_sid_v1');
+      const params = new URLSearchParams(location.search);
+      const utmSource = params.get('utm_source') || (params.get('fbclid') ? 'facebook' : '') || (function () {
+        try { return (JSON.parse(sessionStorage.getItem('tris_diary_utm_v1') || '{}')).utm_source || 'direct'; } catch (_) { return 'direct'; }
+      })();
+      const utmMedium = params.get('utm_medium') || '';
+      const utmCampaign = params.get('utm_campaign') || '';
+      const device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop';
+
+      function sendInternalTrack(eventName, eventParams) {
+        if (!window.TRIS_TRACK_URL) return;
+        const p = eventParams || {};
+        const target = p.cta_type || p.tool_name || p.action || location.pathname;
+        const payload = JSON.stringify({
+          event_name: eventName,
+          vid,
+          sid,
+          target: String(target || '').slice(0, 120),
+          utm_source: p.utm_source || utmSource || 'direct',
+          utm_medium: utmMedium,
+          utm_campaign: utmCampaign,
+          device,
+          referrer: document.referrer || '',
+          meta: p
+        });
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(window.TRIS_TRACK_URL, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+            return;
+          }
+        } catch (_) {}
+        fetch(window.TRIS_TRACK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      }
+
+      window.trackEvent = function (eventName, eventParams) {
+        if (window.TRIS_GA4_ID && window.TRIS_GA4_ID !== 'G-XXXXXXXXXX') {
+          gtag('event', eventName, eventParams || {});
+        }
+        sendInternalTrack(eventName, eventParams);
+      };
+
+      // Ghi nhận page_view tức thì ngay khi vào trang
+      sendInternalTrack('page_view', { path: location.pathname + location.hash });
+    })();
+
     if (window.TRIS_GA4_ID && window.TRIS_GA4_ID !== 'G-XXXXXXXXXX') {
       const gaScript = document.createElement('script');
       gaScript.async = true;
