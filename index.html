@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Tri's Diary — Bộ công cụ AI, Tủ sách &amp; Nhật ký của Trí</title>
-  <meta content="Tri's Diary — Bộ 3 công cụ AI miễn phí, tủ sách thanh lý -80%, nhật ký hành trình Build · Life · AI của Phạm Minh Trí." name="description"/>
+  <title>Tri's Diary — Hệ sinh thái OPC 100X, Tủ sách &amp; Nhật ký của Trí</title>
+  <meta content="Tri's Diary — Hệ sinh thái doanh nghiệp 1 người OPC 100X (Content 100X, Sale 100X, DeckPulse), tủ sách thanh lý -80% và nhật ký Build · Life · AI của Phạm Minh Trí." name="description"/>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
@@ -80,6 +80,68 @@
 
       // Ghi nhận page_view tức thì ngay khi vào trang
       sendInternalTrack('page_view', { path: location.pathname + location.hash });
+
+      // Đo độ sâu cuộn trang (25% / 50% / 75% / 90%), phễu từng mục & thời gian đọc thực tế
+      const firedScroll = new Set();
+      let maxScrollPct = 0;
+      function checkScrollDepth() {
+        const doc = document.documentElement;
+        const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.round((window.scrollY / scrollable) * 100));
+        if (pct > maxScrollPct) maxScrollPct = pct;
+        for (const m of [25, 50, 75, 90]) {
+          if (pct >= m && !firedScroll.has(m)) {
+            firedScroll.add(m);
+            sendInternalTrack('scroll_depth', { action: m + '%', depth: m });
+          }
+        }
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      const firedSections = new Set();
+      const trackedSections = ['bo-cong-cu', 'thanh-ly-sach', 'youtube-moi-nhat', 'dich-vu', 'ban-tin', 'danh-gia'];
+      document.addEventListener('DOMContentLoaded', () => {
+        checkScrollDepth();
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            for (const ent of entries) {
+              const id = ent.target.id;
+              if (ent.isIntersecting && id && !firedSections.has(id)) {
+                firedSections.add(id);
+                sendInternalTrack('section_view', { action: id, section: id });
+              }
+            }
+          }, { threshold: 0.3 });
+          for (const id of trackedSections) {
+            const el = document.getElementById(id);
+            if (el) io.observe(el);
+          }
+        }
+      });
+
+      let activeMs = 0;
+      let visibleSince = document.visibilityState === 'hidden' ? null : Date.now();
+      let engageSent = false;
+      function flushEngage() {
+        if (visibleSince !== null) {
+          activeMs += Math.max(0, Date.now() - visibleSince);
+          visibleSince = null;
+        }
+        const sec = Math.min(3600, Math.round(activeMs / 1000));
+        if (sec >= 2 && !engageSent) {
+          engageSent = true;
+          sendInternalTrack('page_engage', { action: sec + 's', sec, max_scroll: maxScrollPct });
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          flushEngage();
+        } else {
+          visibleSince = Date.now();
+          engageSent = false;
+        }
+      });
+      window.addEventListener('pagehide', flushEngage);
     })();
 
     if (window.TRIS_GA4_ID && window.TRIS_GA4_ID !== 'G-XXXXXXXXXX') {
@@ -213,16 +275,16 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <!-- Left: 7 Columns -->
       <div class="lg:col-span-7 space-y-5 pt-1">
-        <p class="font-label-md text-label-md text-primary tracking-widest">TRI'S DIARY · BUILD · LIFE · AI</p>
+        <p class="font-label-md text-label-md text-primary tracking-widest">TRI'S DIARY · OPC 100X · BUILD · LIFE · AI</p>
         <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
           Làm việc ít ồn hơn, để còn thời gian sống thật.
         </h1>
         <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-          Mình là <strong class="font-semibold text-on-surface">Phạm Minh Trí</strong> (founder <strong class="font-medium text-on-surface">TryOh!</strong> &amp; <strong class="font-medium text-on-surface">Epione</strong>). Mình dùng AI để gỡ bớt những việc lặp lại nặng tay, rồi quay lại hành trình thật trên YouTube và TikTok. Mọi bộ đồ nghề tự viết, tủ sách đọc xong và dịch vụ thật mình gom gọn hết ở đây.
+          Mình là <strong class="font-semibold text-on-surface">Phạm Minh Trí</strong> (founder <strong class="font-medium text-on-surface">TryOh!</strong> &amp; <strong class="font-medium text-on-surface">Epione</strong>). Mình đang xây hệ sinh thái doanh nghiệp 1 người <strong class="font-medium text-on-surface">OPC 100X</strong> — để AI chạy hết từ Content, Marketing, Build Product đến Sale, khâu nào AI chưa làm được mới đưa người xuống. Toàn bộ đồ nghề tự viết, tủ sách đọc xong và dịch vụ thật mình gom gọn ở đây.
         </p>
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <button class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" data-tool-trigger="ai-video-edit" data-trigger-source="hero-cta" type="button">
-            <span>Nhận bộ 3 tool AI miễn phí →</span>
+          <button class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" data-tool-trigger="content-100x" data-trigger-source="hero-cta" type="button">
+            <span>Nhận bộ đồ nghề OPC 100X miễn phí →</span>
           </button>
           <a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md hover:border-on-surface transition-colors" href="#thanh-ly-sach">
             <span>Tủ sách thanh lý -80% ↓</span>
@@ -239,8 +301,8 @@
         <div class="divide-y divide-outline-variant">
           <a class="py-3.5 flex items-center justify-between gap-4 group" href="#bo-cong-cu">
             <div class="space-y-0.5 min-w-0">
-              <p class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">1. Bộ 3 Tool AI miễn phí</p>
-              <p class="font-body-sm text-body-sm text-on-surface-variant">AI Video Edit · Sale 100X · DeckPulse</p>
+              <p class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">1. Hệ sinh thái OPC 100X (Miễn phí)</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Content 100X · Sale 100X · DeckPulse</p>
             </div>
             <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors shrink-0">arrow_forward</span>
           </a>
@@ -275,52 +337,84 @@
     <section class="space-y-8 pt-6 border-t border-outline-variant" id="bo-cong-cu">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
-          <p class="font-label-md text-label-md text-primary">01 / ĐỒ NGHỀ AI &amp; HƯỚNG DẪN</p>
+          <p class="font-label-md text-label-md text-primary">01 / HỆ SINH THÁI OPC 100X — AI-FIRST, HUMAN-LAST</p>
           <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
-            3 công cụ mình tự viết và dùng mỗi ngày
+            Bộ đồ nghề vận hành doanh nghiệp 1 người bằng AI
           </h2>
         </div>
-        <p class="font-label-md text-label-md text-on-surface-variant">Miễn phí · Nhập email 1 lần để mở khóa cả 3 tool</p>
+        <p class="font-label-md text-label-md text-on-surface-variant">Miễn phí · Nhập email 1 lần mở khóa cả 3 tool · MKT 100X &amp; Build 100X sắp ra mắt</p>
+      </div>
+
+      <!-- OPC 100X Roadmap Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 bg-surface-container-low border border-outline-variant rounded-xl p-4">
+        <div class="flex items-center justify-between gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5">
+          <div>
+            <p class="font-label-sm text-label-sm text-on-surface">01 · Content 100X</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Kéo chú ý &amp; dựng video AI</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-primary shrink-0" title="Active"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5">
+          <div>
+            <p class="font-label-sm text-label-sm text-on-surface">02 · MKT 100X</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Funnel, Ads &amp; nuôi lead</p>
+          </div>
+          <span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-[10px] text-on-surface-variant shrink-0">SOON</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5">
+          <div>
+            <p class="font-label-sm text-label-sm text-on-surface">03 · Build 100X</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Ship sản phẩm nhanh bằng AI</p>
+          </div>
+          <span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-[10px] text-on-surface-variant shrink-0">SOON</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 bg-surface-container-lowest border border-outline-variant rounded-lg px-3.5 py-2.5">
+          <div>
+            <p class="font-label-sm text-label-sm text-on-surface">04 · Sale 100X</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Chăm khách &amp; chốt đơn B2B</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-primary shrink-0" title="Active"></span>
+        </div>
       </div>
 
       <!-- 3 Equal-Height Spec Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Card 1: AI Video Edit -->
+        <!-- Card 1: Content 100X -->
         <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between space-y-6 hover:border-on-surface transition-colors">
           <div class="space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">MKT 100X · #01</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">CONTENT 100X · #01</span>
               <span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary">
                 <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Active
               </span>
             </div>
             <div>
-              <h3 class="font-headline-md text-headline-md text-on-surface">AI Video Edit</h3>
-              <code class="inline-block mt-1.5 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low border border-outline-variant rounded px-2 py-0.5">pmtri-prog/AI-video-edit</code>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Hệ thống Content 100X</h3>
+              <code class="inline-block mt-1.5 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low border border-outline-variant rounded px-2 py-0.5">pmtri-prog/content-100X</code>
             </div>
             <p class="font-body-sm text-body-sm text-on-surface-variant">
-              Thả clip thô vào là máy tự cắt khoảng im lặng, lên phụ đề tiếng Việt chuẩn dấu và lắp xong bản dựng.
+              Hệ thống sản xuất &amp; tăng trưởng content trọn vòng cho 1 người: từ clip thô → AI tự dựng video, cắt Long-to-Short, kiểm định Virality QA &amp; đo kênh kiểu Garmin.
             </p>
             <ul class="space-y-2.5 pt-3 border-t border-outline-variant font-body-sm text-body-sm text-on-surface">
               <li class="flex items-start gap-2">
                 <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" style="font-size: 16px;">check</span>
-                <span>Tự tách câu, lên phụ đề tiếng Việt &amp; canh nhịp cắt</span>
+                <span>Edit AI &amp; Long-to-Short Viral Engine: tự cắt ậm ừ, ghép Punchline lên 0:00, phá tường 0:04 &amp; phụ đề karaoke</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" style="font-size: 16px;">check</span>
-                <span>Chỉnh màu, chèn tiếng động &amp; ảnh minh họa đúng gu</span>
+                <span>Virality QA chấm Hook 0–3s (&ge; 82/100) trước khi đăng &amp; kiểm định Retention sau khi air</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" style="font-size: 16px;">check</span>
-                <span>Mở trên trình duyệt (localhost:6868), xem &amp; sửa nhanh</span>
+                <span>Telemetry kiểu Garmin (5 chỉ số · Readiness 0–100), Weekly Review tự động &amp; Lịch đăng 4 kênh (localhost:6868)</span>
               </li>
             </ul>
           </div>
           <div class="space-y-2.5">
-            <button class="tool-gate-btn w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-md text-label-md transition-colors cursor-pointer" data-tool-trigger="ai-video-edit" data-trigger-source="tool-card" type="button">
+            <button class="tool-gate-btn w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-md text-label-md transition-colors cursor-pointer" data-tool-trigger="content-100x" data-trigger-source="tool-card" type="button">
               <span class="tool-btn-label">Nhận bộ tool &amp; hướng dẫn →</span>
             </button>
-            <p class="font-label-sm text-label-sm text-on-surface-variant text-center">Dựa trên AIEV (noti.vn · MIT)</p>
+            <p class="font-label-sm text-label-sm text-on-surface-variant text-center">Phát triển trên AIEV (noti.vn · MIT)</p>
           </div>
         </article>
 
@@ -472,13 +566,13 @@
           </div>
           <!-- Locked git clone bar -->
           <div class="bg-[#141311] border border-outline rounded-lg px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <code class="font-code-md text-code-md text-secondary-fixed-dim break-all select-none" data-real-cmd="git clone https://github.com/pmtri-prog/AI-video-edit.git" id="clone-cmd">git clone https://github.com/pmtri-prog/••••••••••••.git</code>
+            <code class="font-code-md text-code-md text-secondary-fixed-dim break-all select-none" data-real-cmd="git clone https://github.com/pmtri-prog/content-100x.git" id="clone-cmd">git clone https://github.com/pmtri-prog/••••••••••••.git</code>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button class="inline-flex items-center justify-center gap-1.5 bg-inverse-card border border-outline hover:border-inverse-on-surface text-inverse-on-surface font-label-sm text-label-sm px-3.5 py-2 rounded transition-colors cursor-pointer" id="copy-btn" onclick="copyCommand()" type="button">
                 <span class="material-symbols-outlined" id="copy-icon" style="font-size: 15px;">lock</span>
                 <span id="copy-label">Mở khóa để Copy</span>
               </button>
-              <button class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm px-3.5 py-2 rounded transition-colors cursor-pointer" data-tool-trigger="ai-video-edit" data-trigger-source="setup-mobile-email" type="button">
+              <button class="inline-flex items-center justify-center gap-1.5 bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm px-3.5 py-2 rounded transition-colors cursor-pointer" data-tool-trigger="content-100x" data-trigger-source="setup-mobile-email" type="button">
                 <span class="material-symbols-outlined" style="font-size: 15px;">mail</span>
                 <span>Gửi hướng dẫn vào email</span>
               </button>
@@ -768,10 +862,10 @@
         <div class="lg:col-span-6 space-y-3">
           <span class="font-label-md text-label-md text-primary">05 / BẢN TIN TRI'S DIARY · MỖI TUẦN 1 LÁ THƯ</span>
           <h2 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
-            Nhận trọn bộ 3 tool AI &amp; nhật ký build thật qua email
+            Nhận trọn bộ đồ nghề OPC 100X &amp; nhật ký build thật qua email
           </h2>
           <p class="font-body-sm text-body-sm text-on-surface-variant">
-            Mỗi tuần 1 lá thư ngắn: cập nhật mới của <strong class="font-medium text-on-surface">AI Video Edit, Sale 100X, DeckPulse</strong>, bộ prompt mình đang chạy thật và bài học tự làm sản phẩm. Không spam, hủy 1 click.
+            Mỗi tuần 1 lá thư ngắn: cập nhật mới của <strong class="font-medium text-on-surface">Content 100X, Sale 100X, DeckPulse</strong> (và sớm nhận bản thử <strong class="font-medium text-on-surface">MKT 100X · Build 100X</strong>), bộ prompt mình đang chạy thật và bài học vận hành doanh nghiệp 1 người. Không spam, hủy 1 click.
           </p>
         </div>
         <div class="lg:col-span-6">
@@ -809,7 +903,7 @@
             <p class="font-body-sm text-body-sm text-on-surface">
               Cảm ơn bạn đã tham gia <strong class="font-semibold">Tri's Diary</strong>. Toàn bộ 3 tool đã mở khóa cho <strong class="font-medium" id="nl-success-email"></strong>.
             </p>
-            <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-sm text-label-sm transition-colors cursor-pointer" data-tool-trigger="ai-video-edit" data-trigger-source="newsletter-success" type="button">
+            <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-sm text-label-sm transition-colors cursor-pointer" data-tool-trigger="content-100x" data-trigger-source="newsletter-success" type="button">
               <span>Xem link &amp; lệnh cài cả 3 tool →</span>
             </button>
           </div>
@@ -817,16 +911,134 @@
       </div>
     </section>
 
+    <!-- 06. ĐÁNH GIÁ & GÓP Ý (NHÚNG TRỰC TIẾP + LINK FORM ĐẦY ĐỦ) -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-8" id="danh-gia">
+      <div class="bg-surface border border-outline-variant rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <span class="font-label-md text-label-md text-primary">06 / ĐÁNH GIÁ &amp; GÓP Ý · 30 GIÂY</span>
+          <h2 class="font-headline-md text-headline-md text-on-surface">
+            Bạn dùng thử bộ Tool AI &amp; xem kênh thấy thế nào?
+          </h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Mình đọc trực tiếp 100% góp ý để sửa lỗi tool nhanh hơn và chọn đúng chủ đề video tiếp theo.
+          </p>
+          <a class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary hover:underline" href="https://leads.49-213-71-69.sslip.io/danh-gia" rel="noopener noreferrer" target="_blank">
+            Mở form đánh giá chi tiết ↗
+          </a>
+        </div>
+        <div class="lg:col-span-7">
+          <form class="space-y-3" id="quick-feedback-form" novalidate="">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5" id="qfb-stars">
+                <button type="button" data-qstar="1" class="qfb-star text-2xl text-outline-variant hover:text-primary cursor-pointer" aria-label="1 sao">★</button>
+                <button type="button" data-qstar="2" class="qfb-star text-2xl text-outline-variant hover:text-primary cursor-pointer" aria-label="2 sao">★</button>
+                <button type="button" data-qstar="3" class="qfb-star text-2xl text-outline-variant hover:text-primary cursor-pointer" aria-label="3 sao">★</button>
+                <button type="button" data-qstar="4" class="qfb-star text-2xl text-outline-variant hover:text-primary cursor-pointer" aria-label="4 sao">★</button>
+                <button type="button" data-qstar="5" class="qfb-star text-2xl text-outline-variant hover:text-primary cursor-pointer" aria-label="5 sao">★</button>
+                <span id="qfb-star-label" class="ml-2 font-label-sm text-label-sm text-on-surface-variant">Chọn số sao *</span>
+              </div>
+              <select id="qfb-tool" class="rounded-lg bg-surface-container-low border border-outline-variant px-3 py-1.5 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-0">
+                <option value="Nội dung kênh Tri's Diary">Nội dung kênh Tri's Diary</option>
+                <option value="Content 100X">Content 100X</option>
+                <option value="Sale 100X">Sale 100X</option>
+                <option value="DeckPulse">DeckPulse</option>
+                <option value="Tủ sách / Khác">Tủ sách / Khác</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="qfb-helpful" type="text" placeholder="Điểm bạn thích nhất..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-0"/>
+              <input id="qfb-improve" type="text" placeholder="Điểm cần sửa / đang vướng..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-0"/>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="qfb-name" type="text" placeholder="Tên (tùy chọn)" class="flex-1 min-w-[160px] px-3.5 py-2 rounded-lg bg-surface-container-low border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-0"/>
+              <button id="qfb-submit" type="submit" class="px-5 py-2.5 rounded-lg bg-inverse-surface hover:bg-primary text-inverse-on-surface font-label-md text-label-md transition-colors cursor-pointer">
+                Gửi đánh giá →
+              </button>
+            </div>
+            <p id="qfb-msg" class="hidden font-body-sm text-body-sm text-primary"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <script>
+      (function () {
+        let qRating = 0;
+        const stars = document.querySelectorAll('.qfb-star');
+        const label = document.getElementById('qfb-star-label');
+        const paint = (n) => {
+          stars.forEach((b) => {
+            b.style.color = Number(b.dataset.qstar) <= n ? '#9f3c0d' : '';
+          });
+        };
+        stars.forEach((b) => {
+          b.addEventListener('mouseenter', () => paint(Number(b.dataset.qstar)));
+          b.addEventListener('mouseleave', () => paint(qRating));
+          b.addEventListener('click', () => {
+            qRating = Number(b.dataset.qstar);
+            paint(qRating);
+            label.textContent = qRating + '/5 sao';
+          });
+        });
+        const form = document.getElementById('quick-feedback-form');
+        const msg = document.getElementById('qfb-msg');
+        if (form) {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            msg.classList.add('hidden');
+            if (!qRating) {
+              msg.textContent = 'Bạn chọn số sao trước khi gửi nhé!';
+              msg.classList.remove('hidden');
+              return;
+            }
+            const btn = document.getElementById('qfb-submit');
+            btn.disabled = true;
+            btn.textContent = 'Đang gửi...';
+            try {
+              const p = new URLSearchParams(location.search);
+              const res = await fetch('https://leads.49-213-71-69.sslip.io/api/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  rating: qRating,
+                  tool: document.getElementById('qfb-tool').value,
+                  helpful_text: document.getElementById('qfb-helpful').value,
+                  improve_text: document.getElementById('qfb-improve').value,
+                  name: document.getElementById('qfb-name').value,
+                  utm_source: p.get('utm_source') || 'website_inline',
+                  utm_campaign: p.get('utm_campaign') || '',
+                }),
+              });
+              const d = await res.json();
+              if (!res.ok || !d.ok) throw new Error(d.error || 'Gửi thất bại');
+              form.reset();
+              qRating = 0;
+              paint(0);
+              label.textContent = 'Chọn số sao *';
+              msg.textContent = 'Cảm ơn bạn đã góp ý! Đánh giá đã được lưu về hệ thống của Trí.';
+              msg.classList.remove('hidden');
+            } catch (err) {
+              msg.textContent = err.message || 'Không gửi được, bạn thử mở form chi tiết nhé.';
+              msg.classList.remove('hidden');
+            } finally {
+              btn.disabled = false;
+              btn.textContent = 'Gửi đánh giá →';
+            }
+          });
+        }
+      })();
+    </script>
+
   </main>
 
   <!-- EDITORIAL FOOTER -->
   <footer class="bg-surface border-t border-outline-variant mt-12" id="ket-noi">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 Tri's Diary · Phạm Minh Trí (AI Video Edit tùy biến từ AIEV · MIT)</p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 Tri's Diary · Phạm Minh Trí · OPC 100X (Content 100X phát triển trên AIEV · MIT)</p>
       <div class="flex flex-wrap items-center gap-6">
         <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1" rel="noopener noreferrer" target="_blank">YouTube ↗</a>
         <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="https://www.facebook.com/tri.be.18" rel="noopener noreferrer" target="_blank">Facebook ↗</a>
         <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="https://sach.49-213-71-69.sslip.io/" rel="noopener noreferrer" target="_blank">Tủ sách -80% ↗</a>
+        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="https://leads.49-213-71-69.sslip.io/danh-gia" rel="noopener noreferrer" target="_blank">Đánh giá ↗</a>
         <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#ban-tin">Bản tin</a>
       </div>
     </div>
@@ -838,7 +1050,7 @@
       <div class="flex items-center justify-between gap-3 bg-surface-container border-b border-outline-variant px-5 sm:px-6 py-3.5">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
-          <span class="font-label-sm text-label-sm text-on-surface truncate" id="modal-tool-badge">MKT 100X · AI VIDEO EDIT</span>
+          <span class="font-label-sm text-label-sm text-on-surface truncate" id="modal-tool-badge">OPC 100X · CONTENT 100X</span>
         </div>
         <button aria-label="Đóng hộp thoại" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" id="modal-close-btn" type="button">
           <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
@@ -856,7 +1068,7 @@
         <div class="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 mb-5 space-y-2">
           <div class="flex items-start gap-2 font-body-sm text-body-sm text-on-surface">
             <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" style="font-size: 16px;">bolt</span>
-            <span>Mở khóa tức thì <strong class="font-medium" id="modal-tool-name-inline">AI Video Edit</strong> + 2 tool còn lại ngay trên màn hình này</span>
+            <span>Mở khóa tức thì <strong class="font-medium" id="modal-tool-name-inline">Content 100X</strong> + 2 tool còn lại ngay trên màn hình này</span>
           </div>
           <div class="flex items-start gap-2 font-body-sm text-body-sm text-on-surface">
             <span class="material-symbols-outlined text-primary mt-0.5 shrink-0" style="font-size: 16px;">mail</span>
@@ -902,7 +1114,7 @@
           <span class="material-symbols-outlined" style="font-size: 15px;">lock_open</span>
           <span>ĐÃ MỞ KHÓA TRỌN BỘ 3 TOOL</span>
         </div>
-        <h3 class="font-headline-md text-headline-md text-on-surface mb-2" id="unlocked-tool-title">AI Video Edit</h3>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2" id="unlocked-tool-title">Content 100X</h3>
         <p class="font-body-sm text-body-sm text-on-surface-variant mb-5">
           Hướng dẫn cài &amp; cập nhật mới đã được ghi nhận cho <strong class="font-medium text-on-surface" id="unlocked-user-email"></strong>. Bạn có thể mở repo hoặc copy lệnh cài ngay bên dưới:
         </p>
@@ -914,10 +1126,10 @@
               <span id="modal-copy-clone-label">Copy</span>
             </button>
           </div>
-          <code class="block font-label-sm text-label-sm text-on-surface whitespace-nowrap overflow-x-auto pb-0.5" id="unlocked-clone-cmd">git clone https://github.com/pmtri-prog/AI-video-edit.git</code>
+          <code class="block font-label-sm text-label-sm text-on-surface whitespace-nowrap overflow-x-auto pb-0.5" id="unlocked-clone-cmd">git clone https://github.com/pmtri-prog/content-100x.git</code>
         </div>
-        <a class="w-full inline-flex items-center justify-center gap-2 bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-md text-label-md px-5 py-3.5 rounded-lg transition-colors mb-5" href="https://github.com/pmtri-prog/AI-video-edit" id="unlocked-github-link" rel="noopener noreferrer" target="_blank">
-          <span id="unlocked-github-label">Mở repo AI Video Edit trên GitHub ↗</span>
+        <a class="w-full inline-flex items-center justify-center gap-2 bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-md text-label-md px-5 py-3.5 rounded-lg transition-colors mb-5" href="https://github.com/pmtri-prog/content-100x" id="unlocked-github-link" rel="noopener noreferrer" target="_blank">
+          <span id="unlocked-github-label">Mở repo Content 100X trên GitHub ↗</span>
         </a>
         <div class="border-t border-outline-variant pt-4 mb-4">
           <p class="font-label-sm text-label-sm text-on-surface-variant mb-2.5">2 TOOL CÒN LẠI CŨNG ĐÃ MỞ KHÓA:</p>
@@ -969,7 +1181,7 @@
       try { unlocked = JSON.parse(localStorage.getItem('tris_diary_unlocked_v1') || 'null'); } catch (_) {}
       if (!unlocked || !unlocked.email) {
         if (typeof window.openTriToolModal === 'function') {
-          window.openTriToolModal('ai-video-edit', 'setup-clone-copy');
+          window.openTriToolModal('content-100x', 'setup-clone-copy');
         }
         return;
       }
@@ -977,7 +1189,7 @@
       navigator.clipboard.writeText(cmd).then(() => {
         label.textContent = 'Đã copy';
         if (typeof window.trackEvent === 'function') {
-          window.trackEvent('tool_repo_click', { tool_name: 'ai-video-edit', action: 'copy_clone_section' });
+          window.trackEvent('tool_repo_click', { tool_name: 'content-100x', action: 'copy_clone_section' });
         }
         setTimeout(() => { label.textContent = 'Copy'; }, 2000);
       });
@@ -1143,12 +1355,12 @@
       const UTM_KEY = 'tris_diary_utm_v1';
 
       const TOOLS_CATALOG = {
-        'ai-video-edit': {
-          slug: 'ai-video-edit',
-          name: 'AI Video Edit',
-          badge: 'MKT 100X · #01 · AI VIDEO EDIT',
-          repo: 'https://github.com/pmtri-prog/AI-video-edit',
-          cloneCmd: 'git clone https://github.com/pmtri-prog/AI-video-edit.git'
+        'content-100x': {
+          slug: 'content-100x',
+          name: 'Hệ thống Content 100X',
+          badge: 'OPC 100X · #01 · CONTENT 100X',
+          repo: 'https://github.com/pmtri-prog/content-100X',
+          cloneCmd: 'git clone https://github.com/pmtri-prog/content-100X.git'
         },
         'sale-100x': {
           slug: 'sale-100x',
@@ -1375,11 +1587,11 @@
         });
       }
 
-      let activeToolSlug = 'ai-video-edit';
+      let activeToolSlug = 'content-100x';
       let activeTriggerSource = 'tool-card';
 
       function renderUnlockedModal(toolSlug, email, role) {
-        const tool = TOOLS_CATALOG[toolSlug] || TOOLS_CATALOG['ai-video-edit'];
+        const tool = TOOLS_CATALOG[toolSlug] || TOOLS_CATALOG['content-100x'];
         activeToolSlug = tool.slug;
         modalBadge.textContent = tool.badge;
         unlockedToolTitle.textContent = tool.name;
@@ -1411,7 +1623,7 @@
       }
 
       function openToolModal(toolSlug, triggerSource) {
-        const tool = TOOLS_CATALOG[toolSlug] || TOOLS_CATALOG['ai-video-edit'];
+        const tool = TOOLS_CATALOG[toolSlug] || TOOLS_CATALOG['content-100x'];
         activeToolSlug = tool.slug;
         activeTriggerSource = triggerSource || 'tool-card';
         modalBadge.textContent = tool.badge;
