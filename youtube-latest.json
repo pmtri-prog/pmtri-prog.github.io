@@ -3,15 +3,33 @@
   "channelTitle": "Phạm Minh Trí",
   "subscribeUrl": "https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA?sub_confirmation=1",
   "channelUrl": "https://www.youtube.com/channel/UCfoNa6ivo6K8ffc0XFM8_zA",
-  "updatedAt": "2027-01-01T22:59:45Z",
+  "updatedAt": "2027-01-02T12:47:10Z",
   "videos": [
+    {
+      "id": "5jSK9e63i8U",
+      "title": "Làm video ngắn có phải để thành KOL hay KOC không? | Tri's Diary",
+      "url": "https://www.youtube.com/shorts/5jSK9e63i8U",
+      "published": "2027-01-02T12:08:15+00:00",
+      "isShort": true,
+      "views": 160,
+      "thumbnail": "https://i.ytimg.com/vi/5jSK9e63i8U/hqdefault.jpg"
+    },
+    {
+      "id": "kj2KLXq0poM",
+      "title": "Viral không phải may mắn — Cách đọc biểu đồ Retention | Tri's Diary #Shorts",
+      "url": "https://www.youtube.com/shorts/kj2KLXq0poM",
+      "published": "2027-01-02T02:00:32+00:00",
+      "isShort": true,
+      "views": 17,
+      "thumbnail": "https://i.ytimg.com/vi/kj2KLXq0poM/hqdefault.jpg"
+    },
     {
       "id": "j58nHvogrCw",
       "title": "Góc nhỏ Sài Gòn: Tiệm hoa đào trong ngõ Bình Thạnh | Tri's Diary",
       "url": "https://www.youtube.com/watch?v=j58nHvogrCw",
       "published": "2027-01-01T10:52:47+00:00",
       "isShort": false,
-      "views": 1,
+      "views": 3,
       "thumbnail": "https://i.ytimg.com/vi/j58nHvogrCw/hqdefault.jpg"
     },
     {
@@ -20,7 +38,7 @@
       "url": "https://www.youtube.com/shorts/-FcnjUa7JHA",
       "published": "2027-01-01T03:42:24+00:00",
       "isShort": true,
-      "views": 214,
+      "views": 216,
       "thumbnail": "https://i.ytimg.com/vi/-FcnjUa7JHA/hqdefault.jpg"
     },
     {
@@ -29,7 +47,7 @@
       "url": "https://www.youtube.com/shorts/7Y2TW4BUt3o",
       "published": "2026-12-31T15:32:42+00:00",
       "isShort": true,
-      "views": 110,
+      "views": 112,
       "thumbnail": "https://i.ytimg.com/vi/7Y2TW4BUt3o/hqdefault.jpg"
     },
     {
@@ -38,7 +56,7 @@
       "url": "https://www.youtube.com/shorts/n4J2ni2-crg",
       "published": "2026-12-31T15:02:10+00:00",
       "isShort": true,
-      "views": 520,
+      "views": 522,
       "thumbnail": "https://i.ytimg.com/vi/n4J2ni2-crg/hqdefault.jpg"
     },
     {
@@ -47,7 +65,7 @@
       "url": "https://www.youtube.com/watch?v=7Z90F7Mz2-M",
       "published": "2026-12-31T01:43:34+00:00",
       "isShort": false,
-      "views": 84,
+      "views": 94,
       "thumbnail": "https://i.ytimg.com/vi/7Z90F7Mz2-M/hqdefault.jpg"
     },
     {
@@ -94,24 +112,6 @@
       "isShort": true,
       "views": 255,
       "thumbnail": "https://i.ytimg.com/vi/8k1JtcOfXAg/hqdefault.jpg"
-    },
-    {
-      "id": "XrjOhgkXyao",
-      "title": "kinh tế chậm lại, tôi chọn kinh doanh gì? (P2) | Nhật Bản 20 năm giảm phát & Hiệu ứng \"thỏi son môi\"",
-      "url": "https://www.youtube.com/watch?v=XrjOhgkXyao",
-      "published": "2026-12-26T04:43:49+00:00",
-      "isShort": false,
-      "views": 322,
-      "thumbnail": "https://i.ytimg.com/vi/XrjOhgkXyao/hqdefault.jpg"
-    },
-    {
-      "id": "EA20oxV0LRs",
-      "title": "Chúng tôi làm Photobooth cho Hảo Hảo trong 96 giờ| Tri's Diary",
-      "url": "https://www.youtube.com/watch?v=EA20oxV0LRs",
-      "published": "2026-12-25T16:13:06+00:00",
-      "isShort": false,
-      "views": 398,
-      "thumbnail": "https://i.ytimg.com/vi/EA20oxV0LRs/hqdefault.jpg"
     }
   ]
 }
